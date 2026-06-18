@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공지사항 | 반도체부트캠프사업단</title>
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7cc8fb',
+                            400: '#38aaf7',
+                            500: '#0e8ce4',
+                            600: '#026fc7',
+                            700: '#0358a1',
+                            800: '#074b85',
+                            900: '#0c3f6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #1a1a1a; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Header -->
+    <header class="glass-header sticky top-0 z-50">
+        <div class="container mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center">
+                    <svg class="text-white w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold font-heading tracking-tight text-gray-900">Dongyang <span class="text-brand-600">Bootcamp</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">홈으로</a>
+                <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">사업단 소개</a>
+                
+                <!-- Dropdown for Curriculum -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1 text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">
+                        교육과정
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div class="absolute left-0 pt-4 invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-50">
+                        <div class="w-48 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 overflow-hidden text-left">
+                            <a href="curriculum.html" class="block px-6 py-3 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">교육과정 안내</a>
+                            <a href="registration.html" class="block px-6 py-3 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">교육과정 신청</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="jobs.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">채용정보</a>
+                <a href="notice.html" class="text-sm font-semibold text-brand-600 border-b-2 border-brand-600 transition-colors">공지사항</a>
+                <button class="bg-gray-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-brand-700 transition-all">로그인</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="min-h-screen py-20 bg-gray-50/50">
+        <div class="container mx-auto px-6 md:px-12">
+            <!-- Page Title -->
+            <div class="mb-12 text-center lg:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">공지사항</h2>
+                <p class="text-gray-500">반도체부트캠프사업단의 발빠른 소식을 전해드립니다.</p>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="flex gap-2">
+                    <span class="text-sm font-medium text-gray-400">전체 <span class="text-brand-600 font-bold">42</span>건</span>
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <select class="bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2 hover:border-brand-300 transition-colors">
+                        <option>제목</option>
+                        <option>내용</option>
+                        <option>작성자</option>
+                    </select>
+                    <div class="relative flex-1 md:w-64">
+                        <input type="text" placeholder="검색어를 입력하세요" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 pl-10 text-sm focus:outline-none focus:border-brand-500 transition-all">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <button class="bg-gray-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-brand-700 transition-all">검색</button>
+                </div>
+            </div>
+
+            <!-- Notice List (Table style) -->
+            <div class="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b border-gray-100">
+                        <tr>
+                            <th class="px-8 py-5 text-sm font-bold text-gray-400 hidden md:table-cell w-20">번호</th>
+                            <th class="px-8 py-5 text-sm font-bold text-gray-400">제목</th>
+                            <th class="px-8 py-5 text-sm font-bold text-gray-400 hidden lg:table-cell w-32">작성자</th>
+                            <th class="px-8 py-5 text-sm font-bold text-gray-400 w-32">날짜</th>
+                            <th class="px-8 py-5 text-sm font-bold text-gray-400 hidden lg:table-cell w-24">조회</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notice-list" class="divide-y divide-gray-50">
+                        <!-- Contents will be loaded by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="mt-12 flex justify-center gap-2">
+                <!-- Pagination buttons will be loaded by JS -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const noticeData = {
+            1: [
+                { id: 42, color: 'blue', tag: '채용', title: '[램리서치코리아] 2026 하반기 FSE 공채 및 Career On-site 이벤트 안내', date: '2026-06-16', views: 14, pinned: true },
+                { id: 41, color: 'gray', tag: '공지', title: '몰입형 교육(반도체레이아웃설계실무 등) 조기 마감 안내', date: '2026-06-02', views: 127, pinned: true },
+                { id: 40, color: 'brand', tag: '모집', title: '2026년 하계 몰입형 교육 신청 안내', date: '2026-05-19', views: 916, pinned: true },
+                { id: 39, color: 'blue', tag: '채용', title: 'Lam Research Korea FST 지원자 모집', date: '2026-05-07', views: 344 },
+                { id: 38, color: 'blue', tag: '채용', title: '[반도체협회] 부트캠프 대상 ASM 코리아 채용 공고', date: '2026-04-30', views: 148 },
+                { id: 37, color: 'blue', tag: '채용', title: '[SK하이닉스] Talent hy-way 채용 안내', date: '2026-04-16', views: 155 },
+                { id: 36, color: 'gray', tag: '공지', title: '어플라이드 머티어리얼즈 코리아 채용설명회 안내', date: '2026-03-26', views: 187 }
+            ],
+            2: [
+                { id: 42, color: 'blue', tag: '채용', title: '[램리서치코리아] 2026 하반기 FSE 공채 및 Career On-site 이벤트 안내', date: '2026-06-16', views: 14, pinned: true },
+                { id: 41, color: 'gray', tag: '공지', title: '몰입형 교육(반도체레이아웃설계실무 등) 조기 마감 안내', date: '2026-06-02', views: 127, pinned: true },
+                { id: 35, color: 'blue', tag: '채용', title: '[반도체협회] ASM 코리아 채용 안내', date: '2026-01-05', views: 362 },
+                { id: 34, color: 'gray', tag: '공지', title: '몰입형 교육(반도체 장비S/W 실무, PLC 실무) 조기 마감 안내', date: '2025-11-19', views: 531 },
+                { id: 33, color: '모집', tag: '모집', title: '[2차 모집] 2025년 첨단산업 인재양성 부트캠프사업 해외탐방 모집', date: '2025-10-15', views: 301 },
+                { id: 32, color: 'gray', tag: '공지', title: '몰입형(반도체장비유지보수실) 교육신청 조기 마감 안내', date: '2025-10-01', views: 585 },
+                { id: 31, color: 'brand', tag: '상담', title: '2025 SEDEX 연계 반도체 직무컨설팅 안내', date: '2025-09-29', views: 106 }
+            ],
+            3: [
+                { id: 42, color: 'blue', tag: '채용', title: '[램리서치코리아] 2026 하반기 FSE 공채 및 Career On-site 이벤트 안내', date: '2026-06-16', views: 14, pinned: true },
+                { id: 30, color: 'blue', tag: '채용', title: '6/17(화) 램리서치 메뉴팩처링 코리아 취업설명회 안내', date: '2025-06-10', views: 205 },
+                { id: 29, color: 'gray', tag: '공지', title: '몰입형 교육신청 조기 마감 안내', date: '2025-05-28', views: 293 },
+                { id: 28, color: 'gray', tag: '공지', title: '「캡스톤디자인 경진대회」 개최 안내', date: '2025-05-26', views: 179 },
+                { id: 27, color: 'brand', tag: '행사', title: '2025 민간기능경기대회 MECA KOREA CUP 접수 안내', date: '2025-04-25', views: 213 },
+                { id: 26, color: 'gray', tag: '공지', title: 'MFEC 민간인증자격시험 관련 문제 풀이 영상', date: '2025-04-21', views: 210 },
+                { id: 25, color: 'gray', tag: '공지', title: '2025년 마이크로디그리 과정 이수 불가자 명단', date: '2025-04-03', views: 392 }
+            ]
+        };
+
+        let currentPage = 1;
+
+        function renderNotice(page) {
+            const list = document.getElementById('notice-list');
+            const data = noticeData[page];
+            list.innerHTML = '';
+
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-brand-50/30 transition-colors group cursor-pointer';
+                
+                const tagClass = item.color === 'blue' ? 'bg-blue-100 text-brand-700' : 
+                                item.color === 'gray' ? 'bg-gray-100 text-gray-500' : 
+                                'bg-brand-100 text-brand-600';
+
+                tr.innerHTML = `
+                    <td class="px-8 py-6 text-sm text-gray-400 hidden md:table-cell font-medium">${item.id}</td>
+                    <td class="px-8 py-6">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-0.5 ${tagClass} text-[10px] font-extrabold rounded uppercase tracking-wider">${item.tag}</span>
+                            <span class="text-gray-900 font-semibold group-hover:text-brand-600 transition-colors">${item.title}</span>
+                            ${item.pinned ? '<svg class="w-4 h-4 text-brand-400" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>' : ''}
+                        </div>
+                    </td>
+                    <td class="px-8 py-6 text-sm text-gray-500 hidden lg:table-cell">관리자</td>
+                    <td class="px-8 py-6 text-sm text-gray-400 italic">${item.date}</td>
+                    <td class="px-8 py-6 text-sm text-gray-400 hidden lg:table-cell">${item.views}</td>
+                `;
+                list.appendChild(tr);
+            });
+
+            renderPagination(page);
+        }
+
+        function renderPagination(page) {
+            const pg = document.getElementById('pagination');
+            pg.innerHTML = '';
+
+            // Prev
+            const prev = document.createElement('button');
+            prev.className = `w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-brand-50 transition-colors ${page === 1 ? 'opacity-50 cursor-not-allowed' : ''}`;
+            prev.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>';
+            prev.onclick = () => page > 1 && renderNotice(page - 1);
+            pg.appendChild(prev);
+
+            // Numbers
+            [1, 2, 3].forEach(num => {
+                const btn = document.createElement('button');
+                btn.className = `w-10 h-10 rounded-xl font-bold transition-all ${num === page ? 'bg-brand-600 text-white shadow-lg' : 'bg-white border border-gray-100 text-gray-500 hover:bg-brand-50'}`;
+                btn.innerText = num;
+                btn.onclick = () => renderNotice(num);
+                pg.appendChild(btn);
+            });
+
+            // Next
+            const next = document.createElement('button');
+            next.className = `w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-brand-50 transition-colors ${page === 3 ? 'opacity-50 cursor-not-allowed' : ''}`;
+            next.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
+            next.onclick = () => page < 3 && renderNotice(page + 1);
+            pg.appendChild(next);
+        }
+
+        // Init
+        renderNotice(1);
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-12 text-center text-gray-400 text-sm">
+        <p>&copy; 2026 Dongyang Mirae University. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

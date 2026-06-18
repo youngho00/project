@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부트캠프 홈페이지 | 반도체부트캠프사업단</title>
+    <meta name="description" content="동양미래대학교 반도체 부트캠프사업단 - 차세대 반도체 인재를 위한 실무 중심의 집중 교육 프로그램을 만나보세요.">
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7cc8fb',
+                            400: '#38aaf7',
+                            500: '#0e8ce4',
+                            600: '#026fc7',
+                            700: '#0358a1',
+                            800: '#074b85',
+                            900: '#0c3f6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0e8ce4 0%, #026fc7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Top Countdown Banner -->
+    <div id="countdown-banner" class="bg-brand-900 text-white py-3 px-4 text-center text-sm md:text-base font-medium relative overflow-hidden">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-center gap-2 md:gap-8 relative z-10">
+            <span>🚀 2026년 여름방학 부트캠프 참가 모집 마감까지</span>
+            <div id="timer" class="flex gap-4 font-mono text-lg font-bold">
+                <div class="flex flex-col">
+                    <span id="days">00</span>
+                    <span class="text-[10px] uppercase opacity-60 font-sans">Days</span>
+                </div>
+                <span>:</span>
+                <div class="flex flex-col">
+                    <span id="hours">00</span>
+                    <span class="text-[10px] uppercase opacity-60 font-sans">Hrs</span>
+                </div>
+                <span>:</span>
+                <div class="flex flex-col">
+                    <span id="minutes">00</span>
+                    <span class="text-[10px] uppercase opacity-60 font-sans">Min</span>
+                </div>
+                <span>:</span>
+                <div class="flex flex-col">
+                    <span id="seconds">00</span>
+                    <span class="text-[10px] uppercase opacity-60 font-sans">Sec</span>
+                </div>
+            </div>
+            <button class="bg-white text-brand-900 px-4 py-1 rounded-full text-xs font-bold hover:bg-brand-100 transition-colors">
+                지금 신청하기
+            </button>
+        </div>
+        <!-- Decorative bg -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-400 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-indigo-400 rounded-full blur-3xl"></div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="glass-header sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-transform">
+                    <svg class="text-white w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold font-heading tracking-tight text-gray-900">Dongyang <span class="text-brand-600">Bootcamp</span></span>
+            </a>
+            
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">사업단 소개</a>
+                
+                <!-- Dropdown for Curriculum -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1 text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">
+                        교육과정
+                        <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div class="absolute left-0 pt-4 invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-50">
+                        <div class="w-48 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 overflow-hidden text-left">
+                            <a href="curriculum.html" class="block px-6 py-3 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">교육과정 안내</a>
+                            <a href="registration.html" class="block px-6 py-3 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">교육과정 신청</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="jobs.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">채용정보</a>
+                <a href="notice.html" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors">공지사항</a>
+                <button class="bg-gray-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-brand-700 transition-all shadow-lg hover:shadow-brand-200">
+                    로그인
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[95vh] flex items-center justify-center pt-32 pb-40 overflow-hidden bg-white">
+            <!-- Animated Ambient Background -->
+            <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-[-10%] left-[-10%] w-[50rem] h-[50rem] bg-brand-100 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob"></div>
+                <div class="absolute bottom-[-10%] right-[-10%] w-[45rem] h-[45rem] bg-indigo-100 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob animation-delay-2000"></div>
+                <!-- Subtle Halftone Pattern -->
+                <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#026fc7 1.5px, transparent 1.5px); background-size: 40px 40px;"></div>
+            </div>
+
+            <!-- Top Wave Layer (Inverted) -->
+            <div class="absolute top-0 left-0 w-full leading-[0] z-0 opacity-20 rotate-180">
+                <svg class="relative block w-full h-[100px] md:h-[180px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(88, 113, 163, 0.4)" class="animate-wave-slow" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(81, 102, 160, 0.3)" class="animate-wave-medium" />
+                </svg>
+            </div>
+
+            <!-- Bottom Wave Layer -->
+            <div class="absolute bottom-0 left-0 w-full leading-[0] z-0 opacity-50">
+                <svg class="relative block w-full h-[180px] md:h-[280px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                    <defs>
+                        <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                    </defs>
+                    <g class="waves">
+                        <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(88, 113, 163, 0.3)" class="animate-wave-slow" />
+                        <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(81, 102, 160, 0.2)" class="animate-wave-medium" />
+                        <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255, 255, 255, 1)" class="animate-wave-fast" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="container mx-auto px-6 md:px-12 text-center relative z-10">
+                <div class="inline-block px-6 py-2 bg-brand-50 text-brand-600 rounded-full text-xs font-bold uppercase tracking-[0.25em] mb-12 animate-fade-in-down shadow-sm">
+                    Future Semiconductor Leaders
+                </div>
+                <h1 class="text-5xl md:text-8xl lg:text-9xl font-bold font-heading mb-12 leading-[1.1] tracking-tight text-gray-900">
+                    <div class="overflow-hidden">
+                        <span class="inline-block animate-reveal opacity-0" style="animation-delay: 0.2s;">차세대 반도체 인재의</span>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="inline-block animate-reveal-blue opacity-0" style="animation-delay: 0.5s;">새로운 기준</span><span class="inline-block animate-reveal opacity-0" style="animation-delay: 0.7s;">을 만듭니다.</span>
+                    </div>
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-20 leading-relaxed opacity-0 animate-fade-in-up" style="animation-delay: 1.2s;">
+                    동양미래대학교 반도체 부트캠프는 실무 중심의 집중 교육을 통해 <br class="hidden md:block">
+                    산업을 선도할 <span class="text-gray-900 font-semibold underline decoration-brand-200 decoration-4 underline-offset-8">완성형 엔지니어</span>를 양성합니다.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-8 opacity-0 animate-fade-in-up" style="animation-delay: 1.5s;">
+                    <a href="curriculum.html" class="group w-full sm:w-auto bg-brand-600 text-white px-14 py-6 rounded-[24px] text-2xl font-bold hover:bg-brand-700 transition-all shadow-2xl shadow-brand-200 hover:-translate-y-2 flex items-center justify-center gap-4">
+                        교육 과정 둘러보기
+                        <svg class="w-8 h-8 group-hover:translate-x-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                    <button class="w-full sm:w-auto bg-white border-2 border-gray-100 text-gray-700 px-14 py-6 rounded-[24px] text-2xl font-bold hover:bg-gray-50 transition-all hover:border-brand-200 hover:shadow-xl hover:-translate-y-1">
+                        문의하기
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce-subtle">
+                <div class="flex flex-col items-center gap-2 opacity-30">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Scroll</span>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7"></path></svg>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            @keyframes blob {
+                0% { transform: translate(0px, 0px) scale(1); }
+                33% { transform: translate(40px, -60px) scale(1.1); }
+                66% { transform: translate(-30px, 30px) scale(0.9); }
+                100% { transform: translate(0px, 0px) scale(1); }
+            }
+            .animate-blob { animation: blob 10s infinite alternate cubic-bezier(0.45, 0, 0.55, 1); }
+            .animation-delay-2000 { animation-delay: 2s; }
+            
+            @keyframes reveal {
+                0% { transform: translateY(110%); opacity: 0; }
+                100% { transform: translateY(0); opacity: 1; }
+            }
+            @keyframes reveal-blue {
+                0% { transform: translateY(110%); opacity: 0; color: #1a1a1a; }
+                100% { transform: translateY(0); opacity: 1; color: #026fc7; }
+            }
+            .animate-reveal { animation: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+            .animate-reveal-blue { animation: reveal-blue 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+            
+            @keyframes fade-in-down {
+                0% { opacity: 0; transform: translateY(-30px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-down { animation: fade-in-down 1.2s ease-out forwards; }
+            
+            @keyframes fade-in-up {
+                0% { opacity: 0; transform: translateY(40px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-up { animation: fade-in-up 1.2s ease-out forwards; }
+
+            @keyframes bounce-subtle {
+                0%, 100% { transform: translate(-50%, 0); }
+                50% { transform: translate(-50%, -10px); }
+            }
+            .animate-bounce-subtle { animation: bounce-subtle 2s infinite ease-in-out; }
+
+            /* Wave Animations */
+            @keyframes move-forever {
+                0% { transform: translate3d(-90px,0,0); }
+                100% { transform: translate3d(85px,0,0); }
+            }
+            .animate-wave-slow { animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite; }
+            .animate-wave-medium { animation: move-forever 10s cubic-bezier(.55,.5,.45,.5) infinite; }
+            .animate-wave-fast { animation: move-forever 4s cubic-bezier(.55,.5,.45,.5) infinite; }
+        </style>
+
+        <!-- Stats Section -->
+        <section class="py-20 bg-gray-50 text-gray-900">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <div class="animate-slide-up" style="animation-delay: 0.1s;">
+                        <div class="text-4xl md:text-5xl font-bold mb-2">95%</div>
+                        <div class="text-gray-500 font-semibold font-medium">실습 위주 교육 만족도</div>
+                    </div>
+                    <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                        <div class="text-4xl md:text-5xl font-bold mb-2">300+</div>
+                        <div class="text-gray-500 font-semibold font-medium">배출된 전문 수료생</div>
+                    </div>
+                    <div class="animate-slide-up" style="animation-delay: 0.3s;">
+                        <div class="text-4xl md:text-5xl font-bold mb-2">24개</div>
+                        <div class="text-gray-500 font-semibold font-medium">협력 반도체 기업</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics/About will be here -->
+
+
+        <!-- Recruitment Schedule -->
+        <section id="schedule" class="relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row min-h-[600px]">
+                <!-- Step 01: 교육환경 -->
+                <div class="flex-1 relative group overflow-hidden border-r border-white/10">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80');"></div>
+                    <div class="absolute inset-0 bg-[#5871a3]/95 transition-opacity group-hover:opacity-90"></div>
+                    <div class="relative h-full p-12 md:p-16 flex flex-col justify-center text-white">
+                        <div class="w-16 h-0.5 bg-white mb-10 opacity-60"></div>
+                        <h3 class="text-4xl font-bold mb-4">교육환경</h3>
+                        <p class="text-lg text-white/70 mb-12 leading-relaxed">
+                            반도체부트캠프사업단 교육환경 <br>
+                            안내입니다.
+                        </p>
+                        <a href="about.html" class="inline-flex items-center justify-between border border-white/60 px-10 py-4 w-max text-sm font-bold hover:bg-white hover:text-[#5871a3] transition-all">
+                            자세히 보기 <span class="ml-6 text-lg">+</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Step 02: 교육장비 -->
+                <div class="flex-1 relative group overflow-hidden border-r border-white/10">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80');"></div>
+                    <div class="absolute inset-0 bg-[#5166a0]/95 transition-opacity group-hover:opacity-90"></div>
+                    <div class="relative h-full p-12 md:p-16 flex flex-col justify-center text-white">
+                        <div class="w-16 h-0.5 bg-white mb-10 opacity-60"></div>
+                        <h3 class="text-4xl font-bold mb-4">교육장비</h3>
+                        <p class="text-lg text-white/70 mb-12 leading-relaxed">
+                            반도체부트캠프사업단 교육장비 <br>
+                            안내입니다.
+                        </p>
+                        <a href="curriculum.html" class="inline-flex items-center justify-between border border-white/60 px-10 py-4 w-max text-sm font-bold hover:bg-white hover:text-[#5166a0] transition-all">
+                            자세히 보기 <span class="ml-6 text-lg">+</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Step 03: 참여기업 -->
+                <div class="flex-1 relative group overflow-hidden">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80');"></div>
+                    <div class="absolute inset-0 bg-[#4b659b]/95 transition-opacity group-hover:opacity-90"></div>
+                    <div class="relative h-full p-12 md:p-16 flex flex-col justify-center text-white">
+                        <div class="w-16 h-0.5 bg-white mb-10 opacity-60"></div>
+                        <h3 class="text-4xl font-bold mb-4">참여기업</h3>
+                        <p class="text-lg text-white/70 mb-12 leading-relaxed">
+                            반도체부트캠프사업단 참여기업 <br>
+                            안내입니다.
+                        </p>
+                        <a href="about.html" class="inline-flex items-center justify-between border border-white/60 px-10 py-4 w-max text-sm font-bold hover:bg-white hover:text-[#4b659b] transition-all">
+                            자세히 보기 <span class="ml-6 text-lg">+</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent News & Updates -->
+        <section id="community" class="py-32">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="flex items-end justify-between mb-16">
+                    <div>
+                        <h2 class="text-4xl font-bold font-heading mb-4">새소식 & 공지사항</h2>
+                        <p class="text-gray-500">사업단의 최신 소식과 반도체 산업 트렌드를 전해드립니다.</p>
+                    </div>
+                    <a href="notice.html" class="hidden md:flex items-center gap-2 text-brand-600 font-bold hover:gap-4 transition-all">
+                        전체보기 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- News Item 1 -->
+                    <a href="#" class="group flex flex-col sm:flex-row gap-8 p-6 rounded-[24px] border border-gray-100 hover:border-brand-100 hover:bg-brand-50/30 transition-all duration-300">
+                        <div class="sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="News 1">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-xs font-bold text-brand-600 mb-2">공지사항</span>
+                            <h4 class="text-xl font-bold mb-3 group-hover:text-brand-700 transition-colors">2026 여름방학 반도체 부트캠프 오리엔테이션 안내</h4>
+                            <p class="text-gray-500 text-sm line-clamp-2 mb-4">합격자 여러분을 위한 오리엔테이션 일정이 확정되었습니다. 장소 및 준비물을 확인해 주세요...</p>
+                            <span class="text-gray-400 text-xs">2026.06.18</span>
+                        </div>
+                    </a>
+
+                    <!-- News Item 2 -->
+                    <a href="#" class="group flex flex-col sm:flex-row gap-8 p-6 rounded-[24px] border border-gray-100 hover:border-brand-100 hover:bg-brand-50/30 transition-all duration-300">
+                        <div class="sm:w-48 h-40 rounded-2xl overflow-hidden flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="News 2">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-xs font-bold text-brand-600 mb-2">반도체 트렌드</span>
+                            <h4 class="text-xl font-bold mb-3 group-hover:text-brand-700 transition-colors">AI 반도체 시장의 급성장과 인재 수요 분석</h4>
+                            <p class="text-gray-500 text-sm line-clamp-2 mb-4">최근 생성형 AI 열풍으로 인한 반도체 시장의 변화와 이에 따른 필수 역량 분석 보고서입니다...</p>
+                            <span class="text-gray-400 text-xs">2026.06.15</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 bg-brand-600 relative overflow-hidden">
+            <div class="container mx-auto px-6 md:px-12 relative z-10 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-8">당신의 미래, 반도체 부트캠프와 함께하세요</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <div class="flex -space-x-4">
+                        <img src="https://i.pravatar.cc/100?u=1" class="w-12 h-12 rounded-full border-4 border-brand-600" alt="">
+                        <img src="https://i.pravatar.cc/100?u=2" class="w-12 h-12 rounded-full border-4 border-brand-600" alt="">
+                        <img src="https://i.pravatar.cc/100?u=3" class="w-12 h-12 rounded-full border-4 border-brand-600" alt="">
+                        <div class="w-12 h-12 rounded-full border-4 border-brand-600 bg-white flex items-center justify-center text-xs font-bold text-brand-600">+120</div>
+                    </div>
+                    <p class="text-brand-100 font-medium">현재 120여 명의 학생들이 이번 여름방학 프로그램에 함께하고 있습니다.</p>
+                </div>
+            </div>
+            <!-- Decorative bg dots -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-24 pb-12">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-8">
+                        <span class="text-2xl font-bold font-heading tracking-tight text-gray-900">Dongyang <span class="text-brand-600">Bootcamp</span></span>
+                    </a>
+                    <p class="text-gray-500 max-w-sm mb-8 leading-relaxed">
+                        차세대 반도체 분야의 혁신적인 교육 생태계를 조성합니다. 
+                        동양미래대학교는 학생들의 성장을 최우선으로 생각합니다.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.youtube.com/watch?v=X9ttYB8YSK4" target="_blank" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all" title="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/dmu_bootcamp/" target="_blank" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:text-pink-600 hover:bg-pink-50 transition-all" title="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-gray-900">사이트 바로가기</h4>
+                    <ul class="space-y-4 text-gray-500 text-sm">
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">사업단 소개</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">참여 학과</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">교육 커리큘럼</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition-colors">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-gray-900">Contact</h4>
+                    <ul class="space-y-4 text-gray-500 text-sm">
+                        <li>서울특별시 구로구 경인로 445</li>
+                        <li>동양미래대학교 8호관 2층</li>
+                        <li>02-2610-xxxx</li>
+                        <li>bootcamp@dongyang.ac.kr</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 text-xs border-t border-gray-50 pt-12">
+                <p>&copy; 2026 Dongyang Mirae University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer Logic
+        const targetDate = new Date('2026-06-25T00:00:00');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate.getTime() - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (document.getElementById('days')) {
+                document.getElementById('days').innerText = d.toString().padStart(2, '0');
+                document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
+            }
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                if (document.getElementById('timer')) {
+                    document.getElementById('timer').innerHTML = "<span>EXPIRED</span>";
+                }
+            }
+        }
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scrollBtn = document.getElementById('scroll-top');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+                header.querySelector('div').classList.remove('py-4');
+                header.querySelector('div').classList.add('py-3');
+                scrollBtn.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                header.classList.remove('shadow-sm');
+                header.querySelector('div').classList.remove('py-3');
+                header.querySelector('div').classList.add('py-4');
+                scrollBtn.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+    <!-- Mobile Menu Overlay (hidden by default) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[100] hidden flex-col items-center justify-center gap-8 text-2xl font-bold p-6">
+        <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 p-2 text-gray-500">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="#about" onclick="toggleMobileMenu()" class="hover:text-brand-600">사업단 소개</a>
+        <a href="#curriculum" onclick="toggleMobileMenu()" class="hover:text-brand-600">교육과정</a>
+        <a href="#schedule" onclick="toggleMobileMenu()" class="hover:text-brand-600">모집일정</a>
+        <a href="#community" onclick="toggleMobileMenu()" class="hover:text-brand-600">커뮤니티</a>
+        <button class="bg-brand-600 text-white px-12 py-4 rounded-full mt-8">로그인</button>
+    </div>
+
+    <!-- Scroll Top Button -->
+    <button id="scroll-top" onclick="scrollToTop()" class="fixed bottom-8 right-8 w-12 h-12 bg-white border border-gray-100 shadow-2xl rounded-full flex items-center justify-center text-gray-400 hover:text-brand-600 hover:-translate-y-1 transition-all opacity-0 translate-y-10 z-[40]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+</body>
+</html>
